@@ -1,4 +1,4 @@
-name: Build One Piece Fabric Mod v4.2
+name: Build One Piece Fabric Mod v7.5
 
 on:
   push:
@@ -9,25 +9,28 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-      - name: Unzip mod source
-        run: |
-          unzip -o one_piece_minecraft_mod_v4_2.zip -d mod_src
-      - name: Setup Java 21
-        uses: actions/setup-java@v4
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
         with:
           java-version: '21'
           distribution: 'temurin'
-      - name: Setup Gradle
-        uses: gradle/actions/setup-gradle@v4
+
+      - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.10.2'
-      - name: Build mod JAR
+
+      - name: Unzip mod archive
+        run: |
+          rm -rf mod_src
+          mkdir -p mod_src
+          unzip -o one_piece_minecraft_mod_v7_5.zip -d mod_src
+
+      - name: Build JAR with Gradle
         working-directory: mod_src
         run: gradle build --no-daemon
-      - name: Upload built mod JAR
-        uses: actions/upload-artifact@v4
+
+      - uses: actions/upload-artifact@v4
         with:
-          name: onepiece-fabric-1.21.1-v4-2-jar
+          name: onepiece-fabric-1.21.1-v7_5-jar
           path: mod_src/build/libs/*.jar
