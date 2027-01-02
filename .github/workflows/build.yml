@@ -38,6 +38,7 @@ jobs:
           }
           rootProject.name = 'onepiece'
           EOF
+          sed -i 's/\.build()/\.build("op_boss")/' mod_src/src/main/java/com/onepiece/survival/entity/ModEntities.java
 
       - name: Build JAR with Gradle
         working-directory: mod_src
