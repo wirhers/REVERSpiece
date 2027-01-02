@@ -25,6 +25,19 @@ jobs:
           rm -rf mod_src
           mkdir -p mod_src
           unzip -o one_piece_minecraft_mod_v7_5.zip -d mod_src
+          cat << 'EOF' > mod_src/settings.gradle
+          pluginManagement {
+              repositories {
+                  maven {
+                      name = 'Fabric'
+                      url = 'https://maven.fabricmc.net/'
+                  }
+                  mavenCentral()
+                  gradlePluginPortal()
+              }
+          }
+          rootProject.name = 'onepiece'
+          EOF
 
       - name: Build JAR with Gradle
         working-directory: mod_src
